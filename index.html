@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliyu | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #03040b;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    right: -250px;
+    top: -200px;
+    background: radial-gradient(circle, rgba(91, 61, 255, 0.25), transparent 65%);
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    left: -250px;
+    bottom: -200px;
+    background: radial-gradient(circle, rgba(0, 130, 255, 0.15), transparent 65%);
+    pointer-events: none;
+}
+
+nav {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #7657ff;
+}
+
+nav a {
+    color: #9da0b8;
+    text-decoration: none;
+    margin-left: 35px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+main {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    padding: 60px 7% 100px;
+    position: relative;
+}
+
+.content {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+}
+
+.hello {
+    color: #a5a8c2;
+    font-size: 14px;
+    letter-spacing: 6px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(70px, 13vw, 170px);
+    line-height: 0.85;
+    letter-spacing: -8px;
+    font-weight: 900;
+    background: linear-gradient(120deg, #ffffff, #8c91a8, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    margin-top: 35px;
+    font-size: 20px;
+    color: #b5b8cc;
+    letter-spacing: 1px;
+}
+
+.line {
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(90deg, #7c4dff, #5a9cff);
+    margin: 35px 0;
+    box-shadow: 0 0 20px #6c4dff;
+}
+
+.email-card {
+    margin-top: 45px;
+    width: fit-content;
+    min-width: 330px;
+    padding: 22px 28px;
+    border: 1px solid rgba(140, 130, 255, 0.35);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(15px);
+    transition: 0.3s;
+}
+
+.email-card:hover {
+    transform: translateY(-5px);
+    border-color: #7657ff;
+    box-shadow: 0 15px 50px rgba(96, 67, 255, 0.18);
+}
+
+.email-label {
+    color: #8589a5;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.email {
+    color: white;
+    font-size: 16px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 30px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    background: linear-gradient(110deg, #633cff, #347cff);
+    box-shadow: 0 0 30px rgba(99, 60, 255, 0.25);
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 45px rgba(99, 60, 255, 0.5);
+}
+
+.planet {
+    position: absolute;
+    right: -180px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #38306d, #11132c 45%, #050611 70%);
+    box-shadow: -20px 0 80px rgba(91, 65, 255, 0.3), inset 30px 0 100px rgba(0,0,0,0.8);
+    opacity: 0.9;
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(112, 92, 255, 0.45);
+    box-shadow: 0 0 35px rgba(102, 76, 255, 0.3);
+}
+
+.bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 45px 7%;
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    position: relative;
+}
+
+.feature {
+    text-align: center;
+    min-width: 130px;
+}
+
+.feature h3 {
+    font-size: 14px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+.feature p {
+    margin-top: 10px;
+    color: #777b95;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.feature:hover h3 {
+    color: #876bff;
+    text-shadow: 0 0 15px rgba(117, 83, 255, 0.7);
+}
+
+@media (max-width: 800px) {
+    nav {
+        padding: 0 6%;
+    }
+
+    nav a {
+        margin-left: 15px;
+        font-size: 11px;
+    }
+
+    main {
+        padding: 60px 6%;
+    }
+
+    h1 {
+        font-size: 75px;
+        letter-spacing: -5px;
+    }
+
+    .planet {
+        width: 450px;
+        height: 450px;
+        right: -300px;
+        opacity: 0.5;
+    }
+
+    .bottom {
+        gap: 25px;
+        padding: 35px 10px;
+    }
+
+    .feature h3 {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .feature p {
+        font-size: 8px;
+    }
+
+    .email-card {
+        min-width: 0;
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">N<span>.</span></div>
+    <div>
+        <a href="#">HOME</a>
+        <a href="mailto:aaliyuabubakar2011@gmail.com">CONTACT</a>
+    </div>
+</nav>
+
+<main>
+    <div class="content">
+        <div class="hello">HELLO, I'M</div>
+
+        <h1>ALIYU</h1>
+
+        <div class="subtitle">
+            Aspiring Developer. Creative Thinker. Problem Solver.
+        </div>
+
+        <div class="line"></div>
+
+        <p style="color:#8589a5; max-width:500px; line-height:1.8;">
+            I build digital experiences and enjoy turning ideas into reality through technology.
+        </p>
+
+        <div class="email-card">
+            <div class="email-label">EMAIL</div>
+            <div class="email">aaliyuabubakar2011@gmail.com</div>
+        </div>
+
+        <a class="button" href="mailto:aaliyuabubakar2011@gmail.com">
+            CONTACT ME
+        </a>
+    </div>
+
+    <div class="planet"></div>
+</main>
+
+<section class="bottom">
+    <div class="feature">
+        <h3>WORKS</h3>
+        <p>PROJECTS & IDEAS</p>
+    </div>
+
+    <div class="feature">
+        <h3>FAST</h3>
+        <p>QUICK & EFFICIENT</p>
+    </div>
+
+    <div class="feature">
+        <h3>SMART</h3>
+        <p>SMART SOLUTIONS</p>
+    </div>
+
+    <div class="feature">
+        <h3>CREATIVE</h3>
+        <p>UNIQUE DESIGN</p>
+    </div>
+</section>
+
+</body>
+</html>
